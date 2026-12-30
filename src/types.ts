@@ -36,6 +36,12 @@ export interface CatalogItem {
   pdfDataUrl?: string;
 }
 
+export interface CatalogPreviewPage {
+  id: string;
+  title: string;
+  imageUrl: string;
+}
+
 export interface StudioSettings {
   brandName: string;
   campaignTitle: string;

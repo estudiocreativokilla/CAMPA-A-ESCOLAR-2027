@@ -5,17 +5,13 @@ import { KillaLogo, TopFuchsiaArch } from './BrandDecorations';
 interface HeaderProps {
   brandName: string;
   logoDataUrl: string;
-  editMode: boolean;
   onOpenQuote: () => void;
-  onOpenConfig: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   brandName,
   logoDataUrl,
-  editMode,
   onOpenQuote,
-  onOpenConfig,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -41,7 +37,7 @@ export const Header: React.FC<HeaderProps> = ({
             href="#catalogos"
             className="hover:text-[#F252A2] transition-colors whitespace-nowrap shrink-0"
           >
-            Catálogos
+            Catálogo
           </a>
           <a
             href="#galeria"
@@ -55,15 +51,6 @@ export const Header: React.FC<HeaderProps> = ({
           >
             Cómo pedir
           </a>
-          <button
-            type="button"
-            onClick={onOpenConfig}
-            className={`cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
-              editMode ? 'text-[#F252A2]' : 'hover:text-[#F252A2]'
-            }`}
-          >
-            {editMode ? 'Configurar (activo)' : 'Configurar'}
-          </button>
         </nav>
 
         {/* Zona 3: Acción principal */}
@@ -97,7 +84,7 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => setMobileOpen(false)}
             className="block py-2.5 px-3 rounded-xl font-semibold text-[#23232A] hover:bg-[#FFE4F1] transition-colors"
           >
-            Catálogos
+            Catálogo
           </a>
           <a
             href="#galeria"
@@ -113,16 +100,6 @@ export const Header: React.FC<HeaderProps> = ({
           >
             Cómo pedir
           </a>
-          <button
-            type="button"
-            onClick={() => {
-              setMobileOpen(false);
-              onOpenConfig();
-            }}
-            className="w-full text-left py-2.5 px-3 rounded-xl font-semibold text-[#23232A] hover:bg-[#FFF5D1] transition-colors cursor-pointer"
-          >
-            {editMode ? 'Configuración (modo edición activo)' : 'Configuración y catálogos'}
-          </button>
           <button
             type="button"
             onClick={() => {

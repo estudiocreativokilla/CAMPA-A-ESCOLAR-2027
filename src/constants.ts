@@ -1,4 +1,11 @@
-import { FilterCategory, PackCategory, PackItem, PastelTone, StudioSettings } from './types';
+import {
+  CatalogPreviewPage,
+  FilterCategory,
+  PackCategory,
+  PackItem,
+  PastelTone,
+  StudioSettings,
+} from './types';
 
 export const STORAGE_KEYS = {
   settings: 'killa_estudio_settings_v1',
@@ -63,7 +70,7 @@ export const PASTEL_STYLES: Record<
   },
 };
 
-export const HERO_IMAGE_PATH = '/assets/aistudio/1_745732e4.png';
+export const HERO_IMAGE_PATH = '/assets/aistudio/Dise_o_sin_t_tulo__13__7286e647.png';
 
 export const DEFAULT_LOGO_PATH = '/assets/aistudio/logo_killa_rosa_b482bd8a.png';
 
@@ -90,6 +97,74 @@ export const DEFAULT_SETTINGS: StudioSettings = {
     },
   ],
 };
+
+export const CATALOG_PREVIEW_PAGES: CatalogPreviewPage[] = [
+  {
+    id: 'cat-page-01',
+    title: 'Portada — Catálogo Escolar 2027',
+    imageUrl: '/assets/aistudio/1_772a843d.png',
+  },
+  {
+    id: 'cat-page-02',
+    title: 'Pack Básico — Etiquetas escolares',
+    imageUrl: '/assets/aistudio/2_8747864c.png',
+  },
+  {
+    id: 'cat-page-03',
+    title: 'Pack Medium — Etiquetas escolares',
+    imageUrl: '/assets/aistudio/3_71f60525.png',
+  },
+  {
+    id: 'cat-page-04',
+    title: 'Pack Full — Etiquetas escolares',
+    imageUrl: '/assets/aistudio/4_db17176a.png',
+  },
+  {
+    id: 'cat-page-05',
+    title: 'Planchita de stickers — Vinil',
+    imageUrl: '/assets/aistudio/5_75fef2cf.png',
+  },
+  {
+    id: 'cat-page-06',
+    title: 'Complementos — Impresión 3D',
+    imageUrl: '/assets/aistudio/6_3a7983ae.png',
+  },
+  {
+    id: 'cat-page-07',
+    title: 'Complementos 3D — Portalápices y más',
+    imageUrl: '/assets/aistudio/7_a4334fdb.png',
+  },
+  {
+    id: 'cat-page-08',
+    title: 'Planchita de stickers — Papel fotográfico',
+    imageUrl: '/assets/aistudio/8_243677cb.png',
+  },
+  {
+    id: 'cat-page-09',
+    title: 'Planchita de stickers — UVDTF y DTF textil',
+    imageUrl: '/assets/aistudio/9_ec6296d6.png',
+  },
+  {
+    id: 'cat-page-10',
+    title: 'Complementos — DTF y Sublimación',
+    imageUrl: '/assets/aistudio/10_b3d65f3c.png',
+  },
+  {
+    id: 'cat-page-11',
+    title: 'Llaveros — Identificador de mochilas',
+    imageUrl: '/assets/aistudio/11_59ed44fc.png',
+  },
+  {
+    id: 'cat-page-12',
+    title: 'Cronograma de entregas',
+    imageUrl: '/assets/aistudio/12_d93bae5c.png',
+  },
+  {
+    id: 'cat-page-13',
+    title: 'Gracias por hacernos parte de tu regreso a clases',
+    imageUrl: '/assets/aistudio/13_0d64bc5f.png',
+  },
+];
 
 export const INITIAL_GALLERY_PACKS: PackItem[] = [
   {

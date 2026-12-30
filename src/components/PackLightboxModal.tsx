@@ -1,33 +1,23 @@
-import React, { useState } from 'react';
-import { ChevronLeft, ChevronRight, MessageCircle, Trash2, X } from 'lucide-react';
+import React from 'react';
+import { ChevronLeft, ChevronRight, MessageCircle, X } from 'lucide-react';
 import { CATEGORY_OPTIONS } from '../constants';
 import { PackItem } from '../types';
 
 interface PackLightboxModalProps {
   pack: PackItem | null;
   packs: PackItem[];
-  editMode: boolean;
   onClose: () => void;
   onNavigate: (pack: PackItem) => void;
   onQuote: (pack: PackItem) => void;
-  onDelete: (id: string) => void;
 }
 
 export const PackLightboxModal: React.FC<PackLightboxModalProps> = ({
   pack,
   packs,
-  editMode,
   onClose,
   onNavigate,
   onQuote,
-  onDelete,
 }) => {
-  const [confirmDelete, setConfirmDelete] = useState(false);
-
-  React.useEffect(() => {
-    setConfirmDelete(false);
-  }, [pack?.id]);
-
   if (!pack) return null;
 
   const index = packs.findIndex((p) => p.id === pack.id);
@@ -95,12 +85,6 @@ export const PackLightboxModal: React.FC<PackLightboxModalProps> = ({
               <span>{catLabel}</span>
               <span aria-hidden="true">·</span>
               <span className="text-[#5C5B66]">{pack.gradeLabel || 'Todos los niveles'}</span>
-              {pack.isSample && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span className="text-[#6D4C00]">Muestra inicial</span>
-                </>
-              )}
             </div>
 
             <h2 id="lightbox-title" className="font-display font-bold text-2xl text-[#23232A] leading-tight">
@@ -119,7 +103,7 @@ export const PackLightboxModal: React.FC<PackLightboxModalProps> = ({
             </p>
           </div>
 
-          <div className="space-y-3 pt-4 border-t border-[#23232A]/10">
+          <div className="pt-4 border-t border-[#23232A]/10">
             <button
               type="button"
               onClick={() => {
@@ -131,44 +115,6 @@ export const PackLightboxModal: React.FC<PackLightboxModalProps> = ({
               <MessageCircle className="w-5 h-5" />
               <span>Cotizar por WhatsApp</span>
             </button>
-
-            {(editMode || !pack.isBuiltin) && (
-              <div className="flex items-center justify-center">
-                {confirmDelete ? (
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-semibold text-[#5C5B66]">
-                      ¿Eliminar de la galería?
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onDelete(pack.id);
-                        onClose();
-                      }}
-                      className="text-xs font-bold text-white bg-[#D63B88] px-3 py-1.5 rounded-full cursor-pointer"
-                    >
-                      Sí, eliminar
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setConfirmDelete(false)}
-                      className="text-xs font-semibold text-[#5C5B66] px-2.5 py-1.5 rounded-full cursor-pointer"
-                    >
-                      Cancelar
-                    </button>
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setConfirmDelete(true)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5C5B66] hover:text-[#D63B88] py-1.5 px-3 rounded-full cursor-pointer"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    <span>Eliminar este pack</span>
-                  </button>
-                )}
-              </div>
-            )}
           </div>
         </div>
       </div>
