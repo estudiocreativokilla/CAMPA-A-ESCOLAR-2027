@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FFFDF7;
+  --color-ink: #23232A;
+  --color-ink-muted: #5C5B66;
+  --color-fuchsia-killa: #F252A2;
+  --color-fuchsia-deep: #D63B88;
+  --color-bubblegum: #F59AC6;
+  --color-mint: #6DC2B8;
+  --color-lilac: #D3B6F2;
+  --color-purple-soft: #CE8CE0;
+  --color-sun: #FAD153;
+
+  --font-display: "Fredoka", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-hand {
+    font-family: var(--font-hand);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.sticker-shadow {
+  box-shadow: 0 8px 24px -10px rgba(35, 35, 42, 0.14);
+}
+
+.pastel-card-press {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pastel-card-press:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px -10px rgba(35, 35, 42, 0.18);
+}
+
+.pastel-card-press:active {
+  transform: translateY(-1px);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

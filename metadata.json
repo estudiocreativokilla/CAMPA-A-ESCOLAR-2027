@@ -1,0 +1,6 @@
+{
+  "name": "Killa Estudio Creativo — Campaña Escolar 2027",
+  "description": "Catálogo interactivo, galería de packs escolares personalizados y cotización rápida por WhatsApp para la Campaña Escolar 2027 de Killa Estudio Creativo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
