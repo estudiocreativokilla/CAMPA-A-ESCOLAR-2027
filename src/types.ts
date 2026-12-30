@@ -22,6 +22,7 @@ export interface PackItem {
   imageDataUrl: string;
   createdAt: string;
   isSample?: boolean;
+  isBuiltin?: boolean;
 }
 
 export interface CatalogItem {

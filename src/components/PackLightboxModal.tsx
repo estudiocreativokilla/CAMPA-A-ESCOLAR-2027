@@ -132,7 +132,7 @@ export const PackLightboxModal: React.FC<PackLightboxModalProps> = ({
               <span>Cotizar por WhatsApp</span>
             </button>
 
-            {(editMode || !pack.isSample) && (
+            {(editMode || !pack.isBuiltin) && (
               <div className="flex items-center justify-center">
                 {confirmDelete ? (
                   <div className="flex items-center gap-2">

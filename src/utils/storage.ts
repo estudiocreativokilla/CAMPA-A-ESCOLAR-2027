@@ -1,4 +1,4 @@
-import { DEFAULT_SETTINGS, SAMPLE_PACKS, STORAGE_KEYS } from '../constants';
+import { DEFAULT_CANVA_URL, DEFAULT_SETTINGS, INITIAL_GALLERY_PACKS, STORAGE_KEYS } from '../constants';
 import { BackupPayload, PackItem, StudioSettings } from '../types';
 
 /**
@@ -59,10 +59,17 @@ export function loadSettings(): StudioSettings {
     const savedPrimary = Array.isArray(parsed.catalogs)
       ? parsed.catalogs.find((c) => c.id === 'cat-general') ?? parsed.catalogs[0]
       : undefined;
+    const primaryCatalog = savedPrimary
+      ? {
+          ...DEFAULT_SETTINGS.catalogs[0],
+          ...savedPrimary,
+          canvaUrl: savedPrimary.canvaUrl?.trim() || DEFAULT_CANVA_URL,
+        }
+      : DEFAULT_SETTINGS.catalogs[0];
     return {
       ...DEFAULT_SETTINGS,
       ...parsed,
-      catalogs: savedPrimary ? [savedPrimary] : DEFAULT_SETTINGS.catalogs,
+      catalogs: [primaryCatalog],
     };
   } catch {
     return DEFAULT_SETTINGS;
@@ -85,12 +92,15 @@ export function saveSettings(settings: StudioSettings): { ok: boolean; error?: s
 export function loadPacks(): PackItem[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.packs);
-    if (!raw) return SAMPLE_PACKS;
+    if (!raw) return INITIAL_GALLERY_PACKS;
     const parsed = JSON.parse(raw) as unknown;
-    if (!Array.isArray(parsed)) return SAMPLE_PACKS;
-    return (parsed as PackItem[]).filter((item) => !item.isSample);
+    if (!Array.isArray(parsed)) return INITIAL_GALLERY_PACKS;
+    const customLocal = (parsed as PackItem[]).filter(
+      (item) => !item.isSample && !item.isBuiltin
+    );
+    return [...customLocal, ...INITIAL_GALLERY_PACKS];
   } catch {
-    return SAMPLE_PACKS;
+    return INITIAL_GALLERY_PACKS;
   }
 }
 

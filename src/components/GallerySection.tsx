@@ -195,7 +195,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 lg:gap-6">
             {filteredPacks.map((pack) => {
               const catMeta = getCategoryMeta(pack.category);
               const tone = PASTEL_STYLES[catMeta.tone];
@@ -206,8 +206,8 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                   key={pack.id}
                   className="group bg-white rounded-3xl border border-[#23232A]/10 overflow-hidden sticker-shadow pastel-card-press flex flex-col"
                 >
-                  {/* Imagen 4:3 */}
-                  <div className="relative aspect-[4/3] bg-[#F7F1FC] overflow-hidden">
+                  {/* Imagen vertical 3:4 para no recortar las fotos reales */}
+                  <div className="relative aspect-[3/4] bg-[#F7F1FC] overflow-hidden">
                     <button
                       type="button"
                       onClick={() => onSelectPack(pack)}
@@ -283,7 +283,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                         <span>Cotizar este pack</span>
                       </button>
 
-                      {(editMode || !pack.isSample) && (
+                      {(editMode || !pack.isBuiltin) && (
                         <div className="flex items-center gap-1.5">
                           {isConfirming ? (
                             <>
